@@ -1,0 +1,17 @@
+
+name: Compilar OpenGM 32-bit
+on: [workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Publicar EXE de 32 bits
+        run: dotnet publish OpenGM/OpenGM.csproj -c Release -r win-x86 --self-contained false -o ./compilado
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OpenGM-32bit
+          path: ./compilado
