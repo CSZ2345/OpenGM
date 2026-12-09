@@ -3,13 +3,11 @@ name: .NET Desktop
 on:
   push:
     branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
+  workflow_dispatch:
 
 jobs:
   build:
     runs-on: windows-latest
-
 
     steps:
     - name: Checkout repository and submodules
@@ -29,10 +27,3 @@ jobs:
       with:
         name: OpenGM-32bit
         path: ./listo
-  
-        path: ./listo
-
-      with:
-        dotnet-version: '10.0.x'
-
-    
